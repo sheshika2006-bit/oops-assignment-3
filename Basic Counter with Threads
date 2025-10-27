@@ -1,0 +1,58 @@
+            Basic Counter with Threads – Implement a simple counter updated by
+                                                     Multiple threads 
+Aim:
+         To implement a simple counter program in Java using multithreading, where multiple threads concurrently update a shared counter variable, demonstrating synchronization in OOP.
+Algorithm:
+1.	Start the program.
+2.	Create a Counter class with a private variable count and synchronized method increment().
+3.	Define a Worker class that implements the Runnable interface.
+o	In the run() method, repeatedly call counter.increment().
+4.	In the main method:
+o	Create a shared Counter object.
+o	Create multiple threads (e.g., Thread t1, Thread t2) with the same counter object.
+o	Start all threads.
+o	Use join() to wait for all threads to finish.
+5.	After all threads complete, display the final counter value.
+6.	End the program.
+ Program:
+class Counter {
+    private int count = 0;
+    public synchronized void increment() {
+        count++; 
+    }
+  public int getCount() {
+        return count;
+   }
+}
+class Worker implements Runnable {
+    private Counter counter;
+     public Worker(Counter counter) {
+        this.counter = counter; }
+     public void run() {
+        for (int i = 0; i < 1000; i++) {
+            counter.increment();
+        }
+    }
+}
+public class CounterWithThreads {
+    public static void main(String[] args) {
+        Counter counter = new Counter();
+        Thread t1 = new Thread(new Worker(counter));
+        Thread t2 = new Thread(new Worker(counter));
+        Thread t3 = new Thread(new Worker(counter));
+        t1.start();
+        t2.start();
+        t3.start();
+         try {
+            t1.join();
+            t2.join();
+            t3.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace(); 
+         }
+        System.out.println("Final Counter Value: " + counter.getCount());
+    }
+}
+Output:
+              Final Counter Value: 3000
+
